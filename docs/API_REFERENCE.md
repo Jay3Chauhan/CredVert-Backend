@@ -112,6 +112,19 @@ Zero-knowledge & DPDP compliant: SMS text bodies and full 16-digit PANs are stri
 | GET | `/expenses/analytics/summary` | Yes | Net spend, gross spend, refunds, and breakdowns by category, card, merchant, and month. |
 | GET | `/expenses/sender-registry` | No | Public registry of Indian bank DLT header cores & SMS body keywords. |
 
+## AI assistant
+
+Details and the event format are in [AI_ASSISTANT.md](AI_ASSISTANT.md#api).
+
+| Method | Path | Auth | Purpose |
+| :--- | :--- | :--- | :--- |
+| GET | `/ai/status` | No | Whether it is on, starter questions, disclaimer |
+| POST | `/ai/chat/stream` | Optional | Ask, with the answer streamed |
+| POST | `/ai/chat` | Optional | Ask, with one JSON reply |
+| GET | `/ai/conversations` | Yes | The user's chats |
+| GET, DELETE | `/ai/conversations/{id}` | Optional | Open or delete a chat |
+| POST | `/ai/conversations/{id}/messages/{message_id}/feedback` | Optional | Thumbs up or down |
+
 ## Meta
 
 | Method | Path | Auth | Purpose |
@@ -134,3 +147,5 @@ Admin sync and admin content require `X-Admin-API-Key`.
 | GET, POST | `/admin/content/promotions` |
 | PATCH, DELETE | `/admin/content/promotions/{id}` |
 | POST | `/admin/notifications/send` |
+| POST | `/admin/ai/reindex` |
+| GET | `/admin/ai/stats` |

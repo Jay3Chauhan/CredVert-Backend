@@ -21,12 +21,22 @@ target_metadata = Base.metadata
 config.set_main_option("sqlalchemy.url", settings.async_database_url)
 
 
+# Built by hand in a migration, because SQLite tests cannot create it. Without this,
+# autogenerate would write a migration that drops the AI search column.
+_HAND_WRITTEN = {"tsv", "ix_ai_documents_tsv"}
+
+
+def include_object(obj, name, type_, reflected, compare_to) -> bool:
+    return not (reflected and name in _HAND_WRITTEN)
+
+
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode."""
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
         target_metadata=target_metadata,
+        include_object=include_object,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
     )
@@ -36,7 +46,9 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=target_metadata)
+    context.configure(
+        connection=connection, target_metadata=target_metadata, include_object=include_object
+    )
     with context.begin_transaction():
         context.run_migrations()
 

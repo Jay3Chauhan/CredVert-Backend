@@ -29,11 +29,15 @@ class UserCardService:
         if not card:
             raise NotFoundError(f"Credit card with ID {req.card_id} does not exist.")
 
+        # The default nickname counts too. Checking only what was sent let a second copy reach
+        # the unique constraint, which failed with a server error.
+        nickname = (req.nickname or "").strip() or card.display_name
+
         # Check Duplicate
         dup_stmt = select(UserCard).where(
             UserCard.user_id == user_id,
             UserCard.card_id == req.card_id,
-            UserCard.nickname == req.nickname,
+            UserCard.nickname == nickname,
         )
         existing = (await db.execute(dup_stmt)).scalar_one_or_none()
         if existing:
@@ -45,7 +49,7 @@ class UserCardService:
         user_card = UserCard(
             user_id=user_id,
             card_id=req.card_id,
-            nickname=req.nickname or card.display_name,
+            nickname=nickname,
             last_4_digits=req.last_4_digits,
             billing_cycle_day=billing_cycle_day,
             statement_day=statement_day,

@@ -66,6 +66,37 @@ class Settings(BaseSettings):
     # 03:30 UTC is 09:00 in India, so "due today" matches the user's calendar date.
     CRON_PUSH_SCHEDULE: str = "30 3 * * *"
 
+    # AI assistant. Every key is optional: with none set, /ai/chat still answers from
+    # the catalog in "basic" mode, without a language model.
+    AI_ENABLED: bool = True
+    GEMINI_API_KEY: str = ""
+    GEMINI_BASE_URL: str = "https://generativelanguage.googleapis.com/v1beta"
+    # Tried left to right. Each model has its own free quota.
+    GEMINI_CHAT_MODELS: str = "gemini-helium,gemini-3.5-flash-lite"
+    GROQ_API_KEY: str = ""
+    GROQ_CHAT_MODELS: str = "openai/gpt-oss-120b"
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_CHAT_MODELS: str = ""  # Free model ids change often, so there is no default.
+    AI_EMBEDDING_MODEL: str = "gemini-embedding-2"
+    # The free embedding quota is shared by the index and by people's questions. The index stops
+    # here each day and continues the next, so it never leaves the questions without any.
+    AI_INDEX_DAILY_EMBEDDINGS: int = 600
+    AI_MAX_OUTPUT_TOKENS: int = 2048
+    AI_LLM_TIMEOUT_SECONDS: float = 30.0
+
+    # Limits protect the shared free quota. Past the global limit, answers use basic mode.
+    AI_RATE_LIMIT_PER_MINUTE: int = 6
+    AI_DAILY_LIMIT_USER: int = 40
+    AI_DAILY_LIMIT_GUEST: int = 10
+    AI_GLOBAL_DAILY_LLM_LIMIT: int = 400
+    AI_ANSWER_CACHE_TTL_SECONDS: int = 86400
+
+    # Daily: refresh the search index and delete expired chats.
+    CRON_AI_INDEX_ENABLED: bool = True
+    CRON_AI_INDEX_SCHEDULE: str = "0 4 * * *"
+    AI_RETENTION_DAYS_USER: int = 90
+    AI_RETENTION_DAYS_GUEST: int = 7
+
     @property
     def resolved_firebase_credentials_path(self) -> Path:
         """Absolute path to the service-account JSON. Relative paths start at the repo root."""

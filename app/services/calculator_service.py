@@ -4,7 +4,7 @@ Computes offline reward points, monetary valuation, comparison against market le
 """
 
 from typing import Optional
-from sqlalchemy import desc, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 from app.core.exceptions import NotFoundError
@@ -19,6 +19,7 @@ from app.schemas.calculator import (
     RewardCalculateResponse,
 )
 from app.services.advisor_service import advisor_service
+from app.services.ai.catalog import catalog_cache
 from app.services.card_service import card_service
 
 
@@ -28,6 +29,7 @@ class CalculatorService:
     async def calculate_reward(
         self, db: AsyncSession, req: RewardCalculateRequest
     ) -> RewardCalculateResponse:
+        snapshot = await catalog_cache.get(db)
         # 1. Fetch User Selected Card
         stmt = (
             select(CreditCard)
@@ -38,15 +40,9 @@ class CalculatorService:
         if not user_card_model:
             raise NotFoundError(f"Credit card with ID {req.card_id} not found.")
 
-        # Find earn-categories tab
-        earn_tab = next(
-            (t.raw_content for t in user_card_model.tabs if t.tab_name == "earn-categories"),
-            None,
-        )
-
         pts, worth, ret_pct, _, _, _ = advisor_service._evaluate_card_return(
+            snapshot,
             card=user_card_model,
-            earn_tab_content=earn_tab,
             category_slug=req.category_slug,
             spend_amount=req.spend_amount,
         )
@@ -63,23 +59,14 @@ class CalculatorService:
         )
 
         # 2. Find Best Market Benchmark Card
-        benchmark_stmt = (
-            select(CreditCard)
-            .options(selectinload(CreditCard.bank), selectinload(CreditCard.tabs))
-            .where(CreditCard.is_currently_issuing == True)
-            .order_by(desc(CreditCard.return_max_percent))
-            .limit(1)
+        benchmark_card = await advisor_service.best_in_market(
+            db, snapshot, req.category_slug, req.spend_amount
         )
-        benchmark_card = (await db.execute(benchmark_stmt)).scalar_one_or_none()
 
         if benchmark_card and benchmark_card.id != user_card_model.id:
-            b_tab = next(
-                (t.raw_content for t in benchmark_card.tabs if t.tab_name == "earn-categories"),
-                None,
-            )
             b_pts, b_worth, b_pct, _, _, _ = advisor_service._evaluate_card_return(
+                snapshot,
                 card=benchmark_card,
-                earn_tab_content=b_tab,
                 category_slug=req.category_slug,
                 spend_amount=req.spend_amount,
             )
@@ -123,11 +110,7 @@ class CalculatorService:
         if not card:
             raise NotFoundError(f"Credit card with ID {req.card_id} not found.")
 
-        earn_tab = next(
-            (t.raw_content for t in card.tabs if t.tab_name == "earn-categories"),
-            None,
-        )
-
+        snapshot = await catalog_cache.get(db)
         category_breakdowns: list[CategorySpendBreakdown] = []
         total_monthly_spend = 0.0
         total_annual_reward = 0.0
@@ -139,8 +122,8 @@ class CalculatorService:
             annual_spend = monthly_amount * 12.0
 
             pts, worth, ret_pct, _, _, _ = advisor_service._evaluate_card_return(
+                snapshot,
                 card=card,
-                earn_tab_content=earn_tab,
                 category_slug=category_slug,
                 spend_amount=monthly_amount,
             )

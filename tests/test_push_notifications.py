@@ -1,13 +1,13 @@
 """Firebase push preferences, test delivery, and same-day reminder dedupe."""
 
 import uuid
-from datetime import datetime, timezone
 
 import pytest
 from httpx import AsyncClient
 
 from app.core.config import settings
 from app.schemas.device_token import CardReminderItem
+from app.services.billing import today_in_india
 from app.services.firebase_push_service import PushSendResult, firebase_push_service
 from app.services.notification_service import notification_service
 from app.services.reminder_service import select_push_reminders
@@ -105,7 +105,7 @@ async def test_push_preferences_test_send_and_dedupe(client: AsyncClient, monkey
     assert registered.status_code == 201
     assert registered.json()["data"]["platform"] == "android"
 
-    today = datetime.now(timezone.utc).day
+    today = today_in_india().day
     added = await client.post(
         "/api/v1/wallet",
         headers=headers,

@@ -4,6 +4,7 @@ Provides legal compliance links, app feature flags, and version deprecation poli
 """
 
 from fastapi import APIRouter
+from app.core.config import settings
 from app.schemas.common import ApiResponse
 from app.schemas.content import FaqResponse
 from app.schemas.meta import AppConfigResponse, LegalMetaResponse
@@ -59,6 +60,7 @@ async def get_app_config():
                 "faq": True,
                 "firebase_push": True,
                 "sms_expense_tracking": True,
+                "ai_assistant": settings.AI_ENABLED,
             },
         )
     )

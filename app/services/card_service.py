@@ -26,6 +26,7 @@ from app.schemas.card import (
 )
 from app.schemas.category import CategoryResponse
 from app.schemas.common import PaginationMeta
+from app.services.ai.catalog import APP_CATEGORIES, catalog_cache
 from app.services.crawler_service import VALID_TABS, crawler_service
 
 # Standard Category Display Metadata (Icons & Ordering)
@@ -66,18 +67,6 @@ class CardService:
         hashed = hashlib.md5(serialized.encode("utf-8")).hexdigest()
         return f"{prefix}:{hashed}"
 
-    def _resolve_point_value_inr(self, card: CreditCard) -> float:
-        """Determines INR worth of 1 reward point for a card."""
-        if card.point_value_inr is not None and card.point_value_inr > 0:
-            return card.point_value_inr
-        if "infinia" in card.slug or "black" in card.slug or "magnus" in card.slug:
-            return 1.00
-        elif "atlas" in card.slug or "regalia" in card.slug:
-            return 0.50
-        elif "cashback" in card.slug:
-            return 1.00
-        return 0.25
-
     def _resolve_fee_waiver_spend(
         self, card: CreditCard, tabs: List[CardTab]
     ) -> Optional[float]:
@@ -96,118 +85,43 @@ class CardService:
                         except (ValueError, TypeError):
                             pass
 
-        # Curated industry standard waiver spends
-        curated_waivers = {
-            "hdfc-infinia-metal": 1000000.0,
-            "hdfc-diners-club-black": 800000.0,
-            "hdfc-regalia-gold": 400000.0,
-            "hdfc-millennia": 100000.0,
-            "icici-rubyx-mastercard": 300000.0,
-            "icici-rubyx-visa": 300000.0,
-            "icici-sapphiro": 600000.0,
-            "icici-coral": 150000.0,
-            "sbi-cashback-credit-card": 200000.0,
-            "sbi-simplyclick": 100000.0,
-            "axis-atlas": 750000.0,
-            "axis-magnus": 1500000.0,
-            "flipkart-axis-bank": 200000.0,
-            "airtel-axis-bank": 200000.0,
-            "axis-bank-ace": 200000.0,
-            "tata-neu-infinity": 300000.0,
-            "tata-neu-plus": 100000.0,
-        }
-        if card.slug in curated_waivers:
-            return curated_waivers[card.slug]
-
         if card.renewal_fee == 0:
             return 0.0
 
-        # Generic heuristic: 100x renewal fee
-        return round(card.renewal_fee * 100.0, 2)
+        # Not published. A guess here would tell people their fee is waived when it is not.
+        return None
 
-    def _compute_category_earn_rates(
-        self, card: CreditCard, earn_tab: Optional[Dict[str, Any]], point_val: float
-    ) -> List[CategoryEarnRateItem]:
-        """Calculates per-category return rates for all standard categories."""
+    def _resolve_point_value_inr(self, card: CreditCard) -> Optional[float]:
+        """Rupees per point: stated by the issuer, or implied by the published base return."""
+        snapshot, facts = catalog_cache.facts_for(card)
+        base = snapshot.estimate(facts, None)
+        if base.rate is None or not base.points_per_100:
+            return None
+        return round(base.rate / base.points_per_100, 2)
+
+    def category_rates_from_card(self, card: CreditCard) -> List[CategoryEarnRateItem]:
+        """
+        Return per spend category, from the same estimate the assistant and the advisor use.
+
+        This used to give any category it did not recognise the card's highest advertised rate,
+        which turned SBI Cashback into 5% on dining and 0% online, the reverse of the truth.
+        """
+        snapshot, facts = catalog_cache.facts_for(card)
+        base = snapshot.estimate(facts, None)
         rates: List[CategoryEarnRateItem] = []
-        base_rate = (
-            card.return_max_percent
-            if card.return_max_percent > 0
-            else card.return_min_percent
-        )
-        if base_rate <= 0:
-            base_rate = 1.0
-
-        exclusions_set: set[str] = set()
-        earn_rows_map: Dict[str, tuple[float, Optional[float]]] = {}
-
-        if earn_tab and "tabData" in earn_tab:
-            tab_data = earn_tab.get("tabData", {})
-            for excl in tab_data.get("exclusions", []):
-                name = (excl.get("name") or "").lower()
-                cat = (excl.get("category") or "").lower()
-                if name:
-                    exclusions_set.add(name)
-                if cat:
-                    exclusions_set.add(cat)
-
-            for row in tab_data.get("earnRows", []):
-                r_cat = (row.get("category") or "").lower()
-                r_sub = (row.get("subCategory") or "").lower()
-                r_name = (row.get("name") or "").lower()
-
-                pts = float(row.get("points") or 0.0)
-                per = float(row.get("per") or 100.0)
-                cap_str = row.get("cap")
-                cap_val: Optional[float] = None
-                if cap_str and isinstance(cap_str, (int, float)):
-                    cap_val = float(cap_str)
-
-                if per > 0 and pts > 0:
-                    calculated_rate = round((pts / per) * point_val * 100.0, 2)
-                    for key in (r_cat, r_sub, r_name):
-                        if key and key not in earn_rows_map:
-                            earn_rows_map[key] = (calculated_rate, cap_val)
-
-        for cat_slug in CATEGORY_METADATA.keys():
-            cat_lower = cat_slug.lower()
-
-            # Check exclusions
-            is_excluded = any(ex in cat_lower or cat_lower in ex for ex in exclusions_set)
-            if is_excluded:
-                rates.append(
-                    CategoryEarnRateItem(
-                        category_slug=cat_slug, rate_percent=0.0, cap_monthly=None
-                    )
+        for name in CATEGORY_METADATA:
+            known = APP_CATEGORIES.get(name.lower())
+            estimate = snapshot.estimate(facts, known) if known else base
+            # Categories without an estimate of their own can still be excluded by name.
+            stem = name.lower().rstrip("s")
+            excluded = not known and any(stem in e.lower() for e in facts.exclusions)
+            rates.append(
+                CategoryEarnRateItem(
+                    category_slug=name,
+                    rate_percent=0.0 if excluded else estimate.rate or 0.0,
+                    cap_monthly=None if excluded else estimate.monthly_cap,
                 )
-                continue
-
-            # Check matching accelerated earn rate
-            matched_rate = None
-            matched_cap = None
-            for key, (rate, cap) in earn_rows_map.items():
-                if key in cat_lower or cat_lower in key:
-                    matched_rate = rate
-                    matched_cap = cap
-                    break
-
-            if matched_rate is not None:
-                rates.append(
-                    CategoryEarnRateItem(
-                        category_slug=cat_slug,
-                        rate_percent=matched_rate,
-                        cap_monthly=matched_cap,
-                    )
-                )
-            else:
-                rates.append(
-                    CategoryEarnRateItem(
-                        category_slug=cat_slug,
-                        rate_percent=round(base_rate, 2),
-                        cap_monthly=None,
-                    )
-                )
-
+            )
         return rates
 
     def to_summary(self, card: CreditCard) -> CardSummaryResponse:
@@ -234,20 +148,6 @@ class CardService:
             category_slugs=card.category_slugs or [],
             is_popular=card.is_popular,
             is_currently_issuing=card.is_currently_issuing,
-        )
-
-    def category_rates_from_card(self, card: CreditCard) -> List[CategoryEarnRateItem]:
-        """
-        Builds per-category earn rates from data already stored on the card.
-        Does not call the upstream crawler.
-        """
-        earn_tab: Optional[Dict[str, Any]] = None
-        for tab in card.tabs or []:
-            if tab.tab_name == "earn-categories" and isinstance(tab.raw_content, dict):
-                earn_tab = tab.raw_content
-                break
-        return self._compute_category_earn_rates(
-            card, earn_tab, self._resolve_point_value_inr(card)
         )
 
     async def get_filtered_cards(
@@ -485,11 +385,7 @@ class CardService:
         point_val = self._resolve_point_value_inr(card)
         fee_waiver = self._resolve_fee_waiver_spend(card, card.tabs)
 
-        earn_tab = next(
-            (t.raw_content for t in card.tabs if t.tab_name == "earn-categories"),
-            None,
-        )
-        category_rates = self._compute_category_earn_rates(card, earn_tab, point_val)
+        category_rates = self.category_rates_from_card(card)
 
         # Available tabs: return all 5 tabs so frontend can render them seamlessly
         available_tabs = ALL_STANDARD_TABS
@@ -591,85 +487,14 @@ class CardService:
                 await db.commit()
                 await db.refresh(tab)
             else:
-                # 3. Upstream did not have this tab: synthesize rich fallback tab matching SaveSage schema
-                point_val = self._resolve_point_value_inr(card)
-                fee_waiver = self._resolve_fee_waiver_spend(card, [])
-
-                if tab_name == "earn-categories":
-                    content = {
-                        "type": "earn-categories",
-                        "earnRows": [
-                            {
-                                "name": "Base Rewards",
-                                "category": "All",
-                                "subCategory": "Base Spends",
-                                "points": card.return_min_percent if card.return_min_percent > 0 else 1,
-                                "per": 100,
-                                "unit": "Points",
-                                "cap": None,
-                            }
-                        ],
-                        "exclusions": [
-                            {"name": "Fuel Surcharge", "category": "Fuel"},
-                            {"name": "Wallet Reload", "category": "Wallets"},
-                            {"name": "Rent Payment", "category": "Rent"},
-                        ],
-                    }
-                elif tab_name == "benefits-and-offers":
-                    content = {
-                        "type": "benefits-and-offers",
-                        "items": [
-                            {
-                                "title": b.replace("_", " ").title(),
-                                "subtitle": f"Complimentary privileges across {b.replace('_', ' ').lower()}.",
-                                "tag": "Benefit",
-                            }
-                            for b in (card.benefit_types or ["REWARDS", "PROTECTION"])
-                        ],
-                    }
-                elif tab_name == "lounge-access":
-                    content = {
-                        "type": "lounge-access",
-                        "items": [
-                            {
-                                "title": l.replace("_", " ").title(),
-                                "subtitle": f"Complimentary visits to participating {l.replace('_', ' ').lower()} lounges.",
-                                "type": l,
-                            }
-                            for b in (card.lounge_types or ["DOMESTIC_LOUNGE"])
-                        ],
-                    }
-                elif tab_name == "milestones":
-                    content = {
-                        "type": "milestones",
-                        "mileStoneItems": [
-                            {
-                                "milestoneNumber": 1,
-                                "spent": fee_waiver or 100000,
-                                "renewalFeeWaiver": True,
-                                "description": f"Annual spend of ₹{int(fee_waiver or 100000)} waives renewal fee of ₹{int(card.renewal_fee)}.",
-                            }
-                        ],
-                    }
-                else:  # redemption-options
-                    content = {
-                        "type": "redemption-options",
-                        "items": [
-                            {
-                                "title": "Statement Credit & Vouchers",
-                                "subtitle": f"Redeem reward points at ~₹{point_val:.2f} per point across flights, hotels, vouchers, and statement cashback.",
-                            }
-                        ],
-                    }
-
-                tab = CardTab(
+                # The source has nothing here, so say so. This used to fill the gap with made-up
+                # lounge visits and fee waivers, and save them as if they were real.
+                return CardTabResponse(
                     card_id=card.id,
+                    card_slug=slug,
                     tab_name=tab_name,
-                    raw_content=content,
+                    content={"type": tab_name, "items": [], "unavailable": True},
                 )
-                db.add(tab)
-                await db.commit()
-                await db.refresh(tab)
 
         response = CardTabResponse(
             card_id=tab.card_id,
