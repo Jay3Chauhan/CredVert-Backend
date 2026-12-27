@@ -55,3 +55,10 @@ htmlcov/
 *.swo
 .DS_Store
 Thumbs.db
+
+# Assistant web tester
+assistant-web/node_modules/
+assistant-web/.next/
+assistant-web/.env*.local
+assistant-web/*.tsbuildinfo
+assistant-web/next-env.d.ts

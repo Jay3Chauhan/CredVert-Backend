@@ -23,6 +23,7 @@ from app.schemas.notification import (
     NotificationPreferencesUpdate,
     PushDispatchResponse,
 )
+from app.services.billing import today_in_india
 from app.services.firebase_push_service import firebase_push_service
 from app.services.reminder_service import (
     DEFAULT_DUE_REMINDER_DAYS,
@@ -205,7 +206,7 @@ class NotificationService:
         if not tokens:
             return summary
 
-        today = datetime.now(timezone.utc).date().isoformat()
+        today = today_in_india().isoformat()
         for item in reminders:
             piece = await self._deliver(
                 db,

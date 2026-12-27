@@ -24,6 +24,7 @@ from app.models.expense import (
     ExpenseConsent,
     ExpenseIdempotency,
 )
+from app.models.ai import AiConversation, AiDocument, AiMessage
 
 __all__ = [
     "Base",
@@ -47,4 +48,7 @@ __all__ = [
     "CardMilestoneRule",
     "ExpenseConsent",
     "ExpenseIdempotency",
+    "AiDocument",
+    "AiConversation",
+    "AiMessage",
 ]

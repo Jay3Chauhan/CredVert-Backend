@@ -75,6 +75,16 @@ class ValidationError(AppException):
         )
 
 
+class RateLimitError(AppException):
+    def __init__(self, message: str = "Too many requests", details: Optional[Any] = None):
+        super().__init__(
+            message=message,
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            code="RATE_LIMITED",
+            details=details,
+        )
+
+
 class ServiceUnavailableError(AppException):
     def __init__(self, message: str = "Service unavailable", details: Optional[Any] = None):
         super().__init__(

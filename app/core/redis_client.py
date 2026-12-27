@@ -54,6 +54,12 @@ class InMemoryCacheFallback:
         self._locks.add(key)
         return True
 
+    async def incr(self, key: str, ex: int) -> int:
+        current = int(await self.get(key) or 0) + 1
+        expires_at = self._store[key][1] if key in self._store else time.time() + ex
+        self._store[key] = (str(current), expires_at)
+        return current
+
     async def ping(self) -> bool:
         return True
 
@@ -147,6 +153,19 @@ class RedisService:
                 return 0
         except Exception as e:
             logger.error(f"Redis invalidate_pattern error for pattern '{pattern}': {e}")
+            return 0
+
+    async def increment(self, key: str, ttl_seconds: int) -> int:
+        """Counts a hit in a fixed window. Returns 0 on failure so callers fail open."""
+        try:
+            if self.is_connected and self.client:
+                count = int(await self.client.incr(key))
+                if count == 1:
+                    await self.client.expire(key, ttl_seconds)
+                return count
+            return await self.fallback.incr(key, ex=ttl_seconds)
+        except Exception as e:
+            logger.error(f"Redis increment error for key '{key}': {e}")
             return 0
 
     async def acquire_lock(self, lock_key: str, ttl_seconds: int = 7200) -> bool:

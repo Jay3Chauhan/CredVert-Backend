@@ -1,0 +1,315 @@
+{
+  "reviewed_on": "2026-12-26",
+  "entries": [
+    {
+      "id": "interest-free-period",
+      "topic": "billing",
+      "question": "What is the interest-free period on a credit card and how do I get the longest one?",
+      "answer": "It is the time between a purchase and the payment due date. You pay no interest if you pay the full outstanding by the due date. A purchase made just after the statement date gets the longest period, and one made just before it gets the shortest. If any balance from the previous bill is unpaid, the interest-free period is suspended, so even new purchases attract interest.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "statement-vs-due-date",
+      "topic": "billing",
+      "question": "What is the difference between the statement date and the due date?",
+      "answer": "The statement date is when the bank closes the billing cycle and generates the bill. The due date is the last day to pay that bill. Purchases after the statement date go into the next bill.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "minimum-amount-due",
+      "topic": "billing",
+      "question": "What happens if I pay only the minimum amount due?",
+      "answer": "Paying the minimum stops the account being treated as overdue, so it avoids a late fee. It does not stop interest. You lose the interest-free period and interest may be charged from the date of each transaction on the outstanding amount. Repeating it stretches repayment over months or years. Pay the total amount due whenever you can.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "late-payment",
+      "topic": "billing",
+      "question": "What happens if I miss my credit card due date by a day or two?",
+      "answer": "Under RBI rules, a card issuer can charge a late fee or report the account as past due to credit bureaus only when it stays unpaid for more than three days after the due date. The days are still counted from the due date, and the fee applies only to the outstanding amount. Interest can still apply because the full bill was not paid on time. Pay as soon as you notice.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "how-interest-works",
+      "topic": "billing",
+      "question": "How is credit card interest calculated?",
+      "answer": "Interest applies when the full bill is not paid by the due date. It may be charged from the date of each transaction on the outstanding amount, adjusted for payments and refunds. Card interest is expensive: many Indian cards charge around 3% to 4% a month. A card's annual percentage rate (APR) is the yearly figure. GST is added to interest and fees.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "cash-withdrawal",
+      "topic": "billing",
+      "question": "Should I withdraw cash from an ATM with a credit card?",
+      "answer": "Avoid it except in an emergency. Banks usually charge a cash-advance fee, interest normally starts from the day of withdrawal with no interest-free period, and cash withdrawals usually earn no rewards.",
+      "source_url": null
+    },
+    {
+      "id": "refund-credit",
+      "topic": "billing",
+      "question": "Where does a refund go if I have already paid my credit card bill?",
+      "answer": "A refund that arrives before you pay is adjusted against the bill. If you had already paid, the issuer needs your consent to keep an amount above 1% of your credit limit or ₹5,000, whichever is lower, as card credit. Without consent it must go to your bank account. You can also ask for the credit balance to be sent to your bank account, and the issuer must do it within three working days.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "change-billing-cycle",
+      "topic": "billing",
+      "question": "Can I change my credit card billing cycle or due date?",
+      "answer": "Yes. RBI requires card issuers to let you modify the billing cycle at least once, at your convenience. Ask through the bank's app, internet banking, helpline, or email.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "gst-on-fees",
+      "topic": "fees",
+      "question": "Is GST charged on credit card fees?",
+      "answer": "Yes. GST at 18% is added to card charges such as the joining fee, annual fee, forex markup, and late fee. A ₹1,000 annual fee therefore costs ₹1,180.",
+      "source_url": null
+    },
+    {
+      "id": "emi-conversion",
+      "topic": "billing",
+      "question": "Is converting a purchase to credit card EMI a good idea?",
+      "answer": "It costs less than leaving a bill unpaid, but it is not free. Check the interest rate, processing fee, and GST. EMI blocks part of your credit limit and many cards give no reward points on EMI transactions. With a no-cost EMI, the discount usually offsets the interest, but GST on the interest and a processing fee can still apply.",
+      "source_url": null
+    },
+    {
+      "id": "choose-first-card",
+      "topic": "choosing",
+      "question": "How do I choose my first credit card?",
+      "answer": "Start with a lifetime-free or low-fee card from a bank where you already have a salary or savings account. Match the rewards to where you spend most. If you have no credit history or income proof, a card backed by a fixed deposit is easier to get. Use a small part of the limit and pay the full bill every month.",
+      "source_url": null
+    },
+    {
+      "id": "fd-card",
+      "topic": "choosing",
+      "question": "What is an FD-backed or secured credit card?",
+      "answer": "It is a credit card issued against a fixed deposit that the bank holds as security. The limit is a share of the deposit, and the deposit continues to earn interest. It suits students, people without income proof, and anyone building or repairing a credit score, because approval depends mainly on the deposit.",
+      "source_url": null
+    },
+    {
+      "id": "annual-fee-worth-it",
+      "topic": "choosing",
+      "question": "When is a credit card with an annual fee worth it?",
+      "answer": "When the rewards and benefits you will actually use are worth more than the fee plus 18% GST. Add up your yearly rewards at your own spending, add only the vouchers and lounge visits you would have paid for anyway, and subtract the fee. If your spending crosses the card's fee-waiver limit, the renewal fee becomes zero.",
+      "source_url": null
+    },
+    {
+      "id": "lifetime-free",
+      "topic": "choosing",
+      "question": "What does lifetime free (LTF) mean?",
+      "answer": "A lifetime-free card has no joining fee and no annual or renewal fee. Other charges still apply, such as interest, forex markup, late fees, and cash-advance fees. A card that is free only for the first year is not lifetime free.",
+      "source_url": null
+    },
+    {
+      "id": "how-many-cards",
+      "topic": "choosing",
+      "question": "How many credit cards should I have?",
+      "answer": "There is no fixed number. Two or three cards that cover different categories are enough for most people. More cards mean more due dates and fees to track. Avoid applying for several at once, because each application creates a hard enquiry on your credit report.",
+      "source_url": null
+    },
+    {
+      "id": "cashback-vs-points",
+      "topic": "choosing",
+      "question": "Cashback or reward points: which is better?",
+      "answer": "Cashback is simple and has a fixed value. Points can be worth more, mainly when you transfer them to airlines or hotels, but they need effort and can lose value or expire. Choose cashback if you want no effort, and points if you travel and will use transfer partners.",
+      "source_url": null
+    },
+    {
+      "id": "card-networks",
+      "topic": "choosing",
+      "question": "What is the difference between Visa, Mastercard, RuPay, Amex, and Diners Club?",
+      "answer": "They are payment networks. Visa and Mastercard are accepted almost everywhere in the world. RuPay credit cards can be linked to UPI. American Express and Diners Club often have strong travel benefits but are accepted at fewer shops. Many cards are offered on more than one network, and the bank decides most of the rewards.",
+      "source_url": null
+    },
+    {
+      "id": "reward-exclusions",
+      "topic": "rewards",
+      "question": "Which spends usually do not earn reward points?",
+      "answer": "Fuel, rent, wallet loads, EMI, government payments, and cash withdrawals are excluded on many Indian cards. Utilities, insurance, education, jewellery, and gift cards are excluded or capped on some. Exclusions differ by card, so check the card's own list.",
+      "source_url": null
+    },
+    {
+      "id": "reward-rate",
+      "topic": "rewards",
+      "question": "How do I calculate the real reward rate of a card?",
+      "answer": "Multiply the points earned on ₹100 by the rupee value of one point. For example, 4 points per ₹100 with each point worth ₹0.25 is a 1% return. The value of a point depends on how you redeem it, so the same card can return very different amounts.",
+      "source_url": null
+    },
+    {
+      "id": "reward-caps",
+      "topic": "rewards",
+      "question": "What is a reward cap?",
+      "answer": "It is the most you can earn at an accelerated rate in a month or billing cycle. After the cap, spending earns the base rate or nothing. For example, a 5% cashback card capped at ₹1,000 a month stops paying 5% after ₹20,000 of spending.",
+      "source_url": null
+    },
+    {
+      "id": "milestone-benefit",
+      "topic": "rewards",
+      "question": "What is a milestone benefit?",
+      "answer": "It is an extra reward for reaching a spending target in a month, quarter, or year, such as a voucher, bonus points, or a renewal-fee waiver. Excluded categories such as rent and fuel often do not count toward the target.",
+      "source_url": null
+    },
+    {
+      "id": "lounge-access",
+      "topic": "travel",
+      "question": "How does airport lounge access work with a credit card?",
+      "answer": "You show the card at a participating lounge and a small authorisation, often ₹2 for domestic lounges, is charged. Each card sets how many free visits you get per quarter or year. Many cards now require a minimum spend in the previous month or quarter. International lounges often need a separate Priority Pass or similar membership.",
+      "source_url": null
+    },
+    {
+      "id": "forex-markup",
+      "topic": "travel",
+      "question": "What is forex markup and how much will I pay abroad?",
+      "answer": "It is the fee a bank adds to transactions in a foreign currency, commonly 2% to 3.5% in India, plus 18% GST on that fee. A 3.5% markup therefore costs 4.13%. Cards with zero or low markup are better abroad. It also applies to online purchases in a foreign currency.",
+      "source_url": null
+    },
+    {
+      "id": "dcc",
+      "topic": "travel",
+      "question": "Should I pay in rupees or local currency when I am abroad?",
+      "answer": "Choose the local currency. If a shop or ATM offers to charge you in rupees, that is dynamic currency conversion. It uses a poor exchange rate, and your bank may still charge a markup.",
+      "source_url": null
+    },
+    {
+      "id": "rupay-upi",
+      "topic": "upi",
+      "question": "Can I use a credit card on UPI?",
+      "answer": "Yes, with a RuPay credit card. Link it in a UPI app and scan merchant QR codes. You cannot send money to another person with it, only pay merchants. Rewards on UPI spends vary by card, and some cards give none.",
+      "source_url": null
+    },
+    {
+      "id": "cibil-score",
+      "topic": "credit-score",
+      "question": "What credit score do I need for a credit card?",
+      "answer": "CIBIL scores run from 300 to 900. A score of 750 or more gives you a good chance with most cards. Banks also look at income, existing loans, and employer. With no score yet, an FD-backed card is a practical start.",
+      "source_url": null
+    },
+    {
+      "id": "improve-score",
+      "topic": "credit-score",
+      "question": "How can I improve my credit score with a credit card?",
+      "answer": "Pay the full bill on time every month, keep usage below about 30% of your limit, avoid many applications in a short time, and keep your oldest card open if it costs nothing. Check your credit report for errors and raise a dispute if something is wrong.",
+      "source_url": null
+    },
+    {
+      "id": "credit-utilisation",
+      "topic": "credit-score",
+      "question": "What is credit utilisation?",
+      "answer": "It is the share of your total credit limit that you are using. Spending ₹30,000 on a ₹1,00,000 limit is 30%. Lower is better for your score. A higher limit or paying before the statement date reduces it.",
+      "source_url": null
+    },
+    {
+      "id": "closing-card-score",
+      "topic": "credit-score",
+      "question": "Does closing a credit card hurt my credit score?",
+      "answer": "It can, a little. Closing reduces your total limit, which raises utilisation, and can shorten your credit history. Closing a card with a fee you do not recover is still sensible. Keep your oldest free card open if you can.",
+      "source_url": null
+    },
+    {
+      "id": "close-card",
+      "topic": "rights",
+      "question": "How do I close a credit card, and how long can the bank take?",
+      "answer": "Pay all dues, use your reward points, then ask through the app, website, helpline, or email. RBI requires closure within seven working days once dues are paid. After that, the issuer owes you ₹500 for each calendar day of delay, as long as nothing is outstanding.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "unsolicited-card",
+      "topic": "rights",
+      "question": "The bank sent me a credit card I did not ask for. What should I do?",
+      "answer": "Do not activate it or share an OTP. Unsolicited cards are prohibited. Without your consent, the issuer must close the account at no cost within seven working days of seeking confirmation. If it was activated without your consent and you were billed, the issuer must reverse the charges and pay a penalty of twice that amount. You can also complain to the RBI Ombudsman.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "inactive-card",
+      "topic": "rights",
+      "question": "What happens if I do not use or activate my credit card?",
+      "answer": "If a new card is not activated within 30 days, the issuer must ask for OTP consent, and close it free of cost if you do not agree. If a card is unused for more than one year, the issuer starts closing it after telling you, and closes it if you do not reply within 30 days.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "overlimit",
+      "topic": "rights",
+      "question": "Can a bank charge me for going over my credit limit?",
+      "answer": "Only if you gave explicit consent to the over-limit facility. Without consent, the issuer cannot allow over-limit use or charge for it. You can turn the option on or off in the bank's app. Interest and fees must not be counted when working out over-limit charges.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "change-in-charges",
+      "topic": "rights",
+      "question": "Can a bank change my credit card fees or benefits suddenly?",
+      "answer": "A change in charges needs at least one month's notice and applies only to the future. If the change is to your disadvantage, you can surrender the card without a closure charge after paying your dues.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "complaint",
+      "topic": "rights",
+      "question": "How do I complain about a credit card issuer?",
+      "answer": "Complain to the card issuer first and keep the reference number. If there is no reply within 30 days, or you are not satisfied, complain to the RBI Ombudsman at cms.rbi.org.in.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "addon-card",
+      "topic": "rights",
+      "question": "Who pays the bill for an add-on credit card?",
+      "answer": "The primary cardholder. An add-on card shares the primary card's credit limit, and liability for all dues rests only with the primary cardholder.",
+      "source_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155"
+    },
+    {
+      "id": "fraud-until-2026",
+      "topic": "fraud",
+      "question": "There is a fraudulent transaction on my credit card. What should I do and am I liable?",
+      "answer": "Block the card at once in the bank's app or through its helpline, report the transaction to the bank and note the reference number, and complain at cybercrime.gov.in or on 1930. Never share an OTP, PIN, or CVV with anyone, including someone claiming to be from the bank. For transactions up to 31 December 2026: you have zero liability if the bank was at fault, or in a third-party breach that you report within three working days of the bank's alert. If you report in four to seven working days, your liability is capped at ₹10,000 for cards with a limit up to ₹5 lakh and ₹25,000 above that. If you shared your credentials, you bear the loss until you report it.",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040",
+      "valid_to": "2027-02-28"
+    },
+    {
+      "id": "fraud-from-2027",
+      "topic": "fraud",
+      "question": "What are the credit card fraud liability rules from 1 January 2027?",
+      "answer": "Block the card at once in the bank's app or through its helpline, report the transaction to the bank and note the reference number, and complain at cybercrime.gov.in or on 1930. Never share an OTP, PIN, or CVV with anyone, including someone claiming to be from the bank. For transactions with commercial banks on or after 1 January 2027: you have zero liability if the bank was at fault, or in a third-party breach that you report within five calendar days of the transaction. After five days, the bank's policy decides. The bank must prove customer liability. Losses after you report are borne by the bank.",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543",
+      "valid_from": "2026-12-01"
+    },
+    {
+      "id": "lost-card",
+      "topic": "fraud",
+      "question": "My credit card is lost or stolen. What should I do?",
+      "answer": "Block it at once in the bank's app, by its helpline, or by SMS. Issuers must offer several ways to report a loss at any hour. Note the time and the complaint number, because your liability depends on how fast you report. Check recent transactions and dispute any you did not make. Then ask for a replacement card and update saved card details for subscriptions.",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040"
+    },
+    {
+      "id": "safe-use",
+      "topic": "fraud",
+      "question": "How do I use my credit card safely?",
+      "answer": "Turn off international, contactless, and online use when you do not need them. Set low transaction limits in the bank's app, turn on alerts, use tokenised cards at shops you trust, and never share an OTP, PIN, or CVV. Banks never ask for them.",
+      "source_url": null
+    },
+    {
+      "id": "app-free",
+      "topic": "app",
+      "question": "Is CredVert free?",
+      "answer": "Yes. The app and its features are free.",
+      "source_url": null
+    },
+    {
+      "id": "app-vault",
+      "topic": "app",
+      "question": "Does CredVert store my full card number?",
+      "answer": "No. Full card numbers and CVVs stay on your phone in secure storage and are never sent to the server. The server keeps only a nickname and the last four digits. Do not type a card number, CVV, or OTP into this chat.",
+      "source_url": null
+    },
+    {
+      "id": "app-assistant",
+      "topic": "app",
+      "question": "How does the CredVert assistant work and can it make mistakes?",
+      "answer": "It searches CredVert's card catalog and guides, then writes an answer with sources. Reward figures are estimates. The catalog can be incomplete or out of date, so confirm fees and offers on the bank's website before you apply. It uses the cards in your wallet only if you turn that on, and it never sees your transactions.",
+      "source_url": null
+    },
+    {
+      "id": "app-delete",
+      "topic": "app",
+      "question": "How do I delete my CredVert account or chat history?",
+      "answer": "Delete chats from the assistant's history screen. To delete your account, use Account, then Delete account, or visit credvert.tech/deletion. Deleting the account also deletes its chats.",
+      "source_url": null
+    }
+  ]
+}

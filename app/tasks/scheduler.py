@@ -48,6 +48,20 @@ async def scheduled_push_job():
         await redis_service.release_lock("lock:push:reminders")
 
 
+async def scheduled_ai_job():
+    """Daily AI upkeep: refresh the search index and delete expired chats."""
+    from app.services.ai.indexer import delete_expired_conversations, run_index
+
+    try:
+        # The index run takes its own lock, so a second worker returns at once.
+        await run_index()
+        async with AsyncSessionLocal() as session:
+            deleted = await delete_expired_conversations(session)
+        logger.info(f"AI upkeep finished. Expired chats deleted: {deleted}")
+    except Exception as exc:
+        logger.exception(f"AI upkeep job failed: {exc}")
+
+
 def _cron_trigger(expression: str) -> CronTrigger | None:
     parts = expression.split()
     if len(parts) != 5:
@@ -97,6 +111,19 @@ def start_scheduler():
             logger.info(f"Push reminders scheduled at '{settings.CRON_PUSH_SCHEDULE}' UTC.")
     else:
         logger.info("Push reminder cron is disabled via CRON_PUSH_ENABLED=false.")
+
+    if settings.AI_ENABLED and settings.CRON_AI_INDEX_ENABLED:
+        trigger = _cron_trigger(settings.CRON_AI_INDEX_SCHEDULE)
+        if trigger:
+            scheduler.add_job(
+                scheduled_ai_job,
+                trigger=trigger,
+                id="ai_index_refresh",
+                name="Refresh the AI search index and delete expired chats",
+                replace_existing=True,
+            )
+            jobs += 1
+            logger.info(f"AI index refresh scheduled at '{settings.CRON_AI_INDEX_SCHEDULE}' UTC.")
 
     if not jobs:
         return

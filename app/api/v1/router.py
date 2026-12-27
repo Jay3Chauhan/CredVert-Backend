@@ -3,10 +3,12 @@ Master API v1 Router Aggregation.
 """
 
 from fastapi import APIRouter
+from app.api.v1.admin_ai import router as admin_ai_router
 from app.api.v1.admin_content import router as admin_content_router
 from app.api.v1.admin_notifications import router as admin_notifications_router
 from app.api.v1.admin_sync import router as admin_sync_router
 from app.api.v1.advisor import router as advisor_router
+from app.api.v1.ai import router as ai_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.banks import router as banks_router
 from app.api.v1.banners import router as banners_router
@@ -43,6 +45,8 @@ api_v1_router.include_router(promotions_router)
 api_v1_router.include_router(home_router)
 api_v1_router.include_router(search_router)
 api_v1_router.include_router(saved_cards_router)
+api_v1_router.include_router(ai_router)
+api_v1_router.include_router(admin_ai_router)
 api_v1_router.include_router(admin_content_router)
 api_v1_router.include_router(admin_notifications_router)
 api_v1_router.include_router(admin_sync_router)
